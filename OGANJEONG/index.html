@@ -55,6 +55,12 @@ p{margin:0 0 10px}.sub{color:var(--sub)}
 .ios{font-size:14px;color:#c9d6ff;margin-top:10px}
 .phone{background:#fff;border-radius:34px 34px 0 0;padding:10px 10px 0;box-shadow:0 -20px 60px rgba(0,0,0,.18);max-width:360px;max-height:540px;overflow:hidden;margin-left:auto;width:100%}
 .phone img{border-radius:26px 26px 0 0;mask-image:linear-gradient(#000 80%,transparent);-webkit-mask-image:linear-gradient(#000 80%,transparent)}
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,64px);align-items:center}
+.film blockquote{margin:0;font-size:clamp(26px,3.6vw,34px);font-weight:800;line-height:1.45}
+.film blockquote span{color:var(--blueInk)}
+.vid{position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 24px 50px rgba(31,79,224,.18)}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.film{grid-template-columns:1fr}.vid{max-width:320px;margin:0 auto;width:100%}}
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .pains div{background:var(--card);border-radius:20px;padding:22px}
 .pains b{display:block;font-size:18px;margin-bottom:6px}
@@ -123,6 +129,16 @@ footer a{color:var(--sub)}
    <p class="ios" id="ios" hidden>아이폰 버전은 준비 중이에요. 출시되면 이 페이지에서 알려드릴게요.</p>
   </div>
   <div class="phone"><img src="img/phone_1.png" alt="오간정 홈 화면: 다가오는 결혼식 카드와 올해 오간 정" width="960" height="1520"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap film">
+  <div>
+   <blockquote>할머니는 공책에,<br>엄마는 수첩에,<br><span>나는 오간정에.</span></blockquote>
+   <p class="sub" style="margin-top:16px">세대마다 방법은 달라도, 오고 간 정을 기억하고 싶은 마음은 같아요. 45초 영상으로 오간정을 만나보세요.</p>
+  </div>
+  <div class="vid"><video src="video/oganjeong.mp4" poster="video/poster.jpg" controls playsinline preload="none" aria-label="오간정 소개 영상"></video></div>
  </div>
 </section>
 
