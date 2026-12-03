@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://seungmok2.github.io/test/">
 <meta property="og:title" content="오간정 테스터가 되어 주세요">
 <meta property="og:description" content="5분이면 끝나는 참여 방법을 그림과 함께 안내해요">
-<meta property="og:image" content="https://seungmok2.github.io/test/img/feature_graphic.jpg">
+<meta property="og:image" content="https://seungmok2.github.io/test/img/feature_graphic.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,7 @@ p{margin:0 0 10px}.sub{color:var(--sub)}
 .hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,56px) 0 0}
 .hero .pill{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:14px;border-radius:99px;padding:4px 12px;margin-bottom:16px}
 .hero p{color:#dfe7ff;font-size:17px}
-.hero img{display:block;width:100%;border-radius:18px 18px 0 0;margin-top:26px}
+.hero img{display:block;width:100%;height:auto;border-radius:18px 18px 0 0;margin-top:26px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
 .facts div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font-size:14px;color:#dfe7ff}
 .facts b{display:block;font-size:20px;color:#fff}
@@ -67,7 +67,7 @@ p{margin:0 0 10px}.sub{color:var(--sub)}
 /* 스크린샷 */
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:16px}
 .shot{flex:0 0 min(240px,70%);scroll-snap-align:start;margin:0}
-.shot img{width:100%;border-radius:18px;display:block;border:1px solid var(--line)}
+.shot img{width:100%;height:auto;border-radius:18px;display:block;border:1px solid var(--line)}
 .shot figcaption{font-size:14px;margin-top:8px}.shot b{display:block}
 .nav{display:flex;gap:8px;justify-content:flex-end}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
@@ -98,7 +98,7 @@ details p{color:var(--sub)}
    <div><b>14일</b>지우지 않기</div>
    <div><b>0원</b>전부 무료</div>
   </div>
-  <img src="img/feature_graphic.jpg" alt="오간정 앱 소개 그림: 오고 간 정을 잊지 않게" width="1024" height="500">
+  <img src="img/feature_graphic.png" alt="오간정 앱 소개 그림: 오고 간 정을 잊지 않게" width="1024" height="500">
  </div>
 </header>
 
@@ -243,7 +243,7 @@ details p{color:var(--sub)}
   ['screenshot_8','내 휴대폰 안에만','서버 없음, 암호화 저장, 앱 잠금']
  ];
  const box=document.getElementById('shots');
- box.innerHTML=shots.map(([f,t,d])=>`<figure class="shot"><img src="img/${f}.jpg" alt="${t} 화면" loading="lazy" width="540" height="960"><figcaption><b>${t}</b><span class="sub">${d}</span></figcaption></figure>`).join('');
+ box.innerHTML=shots.map(([f,t,d])=>`<figure class="shot"><img src="img/${f}.png" alt="${t} 화면" loading="lazy" width="1080" height="1920"><figcaption><b>${t}</b><span class="sub">${d}</span></figcaption></figure>`).join('');
  const move=dir=>{const w=box.querySelector('.shot').offsetWidth+14;box.scrollBy({left:dir*w,behavior:'smooth'})};
  document.getElementById('prev').addEventListener('click',()=>move(-1));
  document.getElementById('next').addEventListener('click',()=>move(1));
