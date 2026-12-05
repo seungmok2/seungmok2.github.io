@@ -13,81 +13,73 @@
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 친구에게 건네는 다정한 초대장, 해요체, 짧고 분명하게
-   IDEA: 앱이 보내는 '테스터 초대장' — 앱 화면과 같은 파란 대표 카드 문법
-   PICTURE: 피처 그래픽 + 단계마다 손그림 같은 휴대폰 화면 미니 목업
-   COLOUR and TYPE: 오간정 파랑 #1F4FE0 한 가지, 흰 바탕, 연한 #F4F6FA 띠 / Noto Sans KR 4단계
-   LAYOUT: 한 열 520px 휴대폰 우선, 단계 카드는 글 + 목업 두 칸, 600px 아래에서 세로로 */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1420);--band:light-dark(#F4F6FA,#161d2c);--card:light-dark(#ffffff,#1b2335);
---ink:light-dark(#141821,#eef1f7);--sub:light-dark(#5b6475,#a8b1c4);--line:light-dark(#e3e7ef,#2a3449);
---blue:#1F4FE0;--blue2:light-dark(#E6EDFF,#22336b);--blueInk:light-dark(#1F4FE0,#9db6ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--blue:#0B3FA3;--deep:#082F7A;--bright:#2A5BD0;--pale:#E7EEFF;--ink:#0A0A0A;--sub:#3F4651;--line:#E3E7EE;--band:#F5F7FB;--dark:#14161C;--red:#D92D20}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-a{color:var(--blueInk)}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.65 Pretendard,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+b,strong{font-weight:700}
+a{color:var(--blue)}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
-.band{padding:clamp(32px,5vw,64px) 0}
+.band{padding:clamp(36px,6vw,64px) 0}
 .band.alt{background:var(--band)}
-h1{font-size:clamp(32px,6vw,46px);line-height:1.15;margin:0 0 14px;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(24px,4vw,30px);line-height:1.25;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(23px,4vw,30px);line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 h3{font-size:19px;margin:0 0 6px;font-weight:700}
 p{margin:0 0 10px}.sub{color:var(--sub)}
-.hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,56px) 0 0}
-.hero .pill{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:14px;border-radius:99px;padding:4px 12px;margin-bottom:16px}
-.hero p{color:#dfe7ff;font-size:17px}
+.hero{background:var(--blue);color:#fff;padding:clamp(30px,5vw,56px) 0 0}
+.pill{display:inline-block;background:#fff;color:var(--blue);font-weight:700;font-size:14px;border-radius:99px;padding:4px 12px;margin-bottom:16px}
+.hero p{color:#DCE5FA;font-size:17px}
 .hero img{display:block;width:100%;height:auto;border-radius:18px 18px 0 0;margin-top:26px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
-.facts div{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font-size:14px;color:#dfe7ff}
+.facts div{background:var(--deep);border-radius:14px;padding:12px 14px;font-size:14px;color:#DCE5FA}
 .facts b{display:block;font-size:20px;color:#fff}
 .need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-.need div{background:var(--card);border-radius:16px;padding:16px 18px}
+.need div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .need b{display:block;margin-bottom:2px}
-.step{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:center;background:var(--card);border-radius:22px;padding:22px;margin-top:16px}
-.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:15px;margin-bottom:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;margin-top:8px;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn.ghost{background:var(--blue2);color:var(--blueInk)}
-.btn:focus-visible{outline:3px solid #9db6ff;outline-offset:2px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:22px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px;background:#fff}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:15px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;margin-top:8px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--pale);color:var(--blue)}
+.btn:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
 .tip{font-size:14px;color:var(--sub);background:var(--band);border-radius:12px;padding:10px 12px;margin-top:12px}
-/* 미니 휴대폰 */
-.ph{width:200px;margin:0 auto;aspect-ratio:9/16;border:7px solid light-dark(#1b1f2a,#3a4560);border-radius:28px;background:#fff;color:#141821;padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:12px;position:relative;overflow:hidden}
-.ph .bar{height:8px;border-radius:4px;background:#e8ecf3}
+.tip.warn{background:var(--pale);color:var(--deep)}
+/* 미니 휴대폰: 평면 */
+.ph{width:200px;margin:0 auto;aspect-ratio:9/16;border:7px solid var(--dark);border-radius:30px;background:#fff;color:var(--ink);padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:12px;overflow:hidden}
+.ph .bar{height:8px;border-radius:4px;background:#EDF0F5}
 .ph .row{display:flex;align-items:center;gap:8px}
-.ph .av{width:30px;height:30px;border-radius:50%;background:#c9d6ff;flex:none}
-.ph .hl{outline:3px solid #ff6b3d;outline-offset:2px;border-radius:8px}
+.ph .av{width:30px;height:30px;border-radius:50%;background:var(--pale);flex:none}
+.ph .hl{outline:3px solid var(--bright);outline-offset:2px;border-radius:8px}
 .ph .pbtn{background:var(--blue);color:#fff;border-radius:9px;text-align:center;padding:8px;font-weight:700}
-.ph .ic{width:46px;height:46px;border-radius:12px;background:#fff;border:1px solid #e3e7ef;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:none}
-.ph .ic i{color:var(--blue);font-style:normal}
-.ph small{color:#6b7385;font-size:11px}
+.ph .ic{width:46px;height:46px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+.ph small{color:var(--sub);font-size:11px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;max-width:340px}
-.days span{aspect-ratio:1;border-radius:10px;background:var(--blue2);color:var(--blueInk);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.days span{aspect-ratio:1;border-radius:10px;background:var(--pale);color:var(--blue);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .days span:last-child{background:var(--blue);color:#fff}
-/* 스크린샷 */
-.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:16px}
-.shot{flex:0 0 min(240px,70%);scroll-snap-align:start;margin:0}
-.shot img{width:100%;height:auto;border-radius:18px;display:block;border:1px solid var(--line)}
-.shot figcaption{font-size:14px;margin-top:8px}.shot b{display:block}
-.nav{display:flex;gap:8px;justify-content:flex-end}
-.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+/* 영상 */
+.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center}
+.vid{border:8px solid var(--dark);border-radius:36px;overflow:hidden;background:var(--dark);aspect-ratio:9/16}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+/* 해 볼 것 */
 .try{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
-.try li{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;gap:12px}
-.try li b{color:var(--blueInk);flex:none}
-details{background:var(--card);border-radius:14px;padding:4px 16px;margin-top:10px}
+.try li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px}
+.try li b:first-child{color:var(--blue);flex:none}
+/* 갤러리 */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:18px}
+.gal figure{flex:0 0 min(240px,72%);scroll-snap-align:start;margin:0}
+.gal img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.nav{display:flex;gap:8px;justify-content:flex-end}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:10px}
 summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
 details p{color:var(--sub)}
-.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center}
-.vid{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 18px 40px rgba(31,79,224,.18)}
-.vid video{display:block;width:100%;height:100%;object-fit:cover}
-@media(max-width:600px){.film{grid-template-columns:1fr}.vid{max-width:320px;margin:0 auto;width:100%}}
 .end{text-align:center}
-.end .big{font-size:clamp(24px,4vw,30px);font-weight:800;margin-bottom:6px}
+.end .big{font-size:clamp(23px,4vw,30px);font-weight:700;margin-bottom:6px}
 @media(max-width:600px){
- .step{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr 1fr}.need{grid-template-columns:1fr}
+ .film{grid-template-columns:1fr}.vid{max-width:300px;margin:0 auto;width:100%}
+ .step{grid-template-columns:1fr}.need{grid-template-columns:1fr}
  .facts div{padding:10px;font-size:12px}.facts b{font-size:17px}
 }
-@media(prefers-reduced-motion:no-preference){.step{transition:transform .2s}.step:hover{transform:translateY(-2px)}}
 </style>
 </head>
 <body>
@@ -102,15 +94,15 @@ details p{color:var(--sub)}
    <div><b>14일</b>지우지 않기</div>
    <div><b>0원</b>전부 무료</div>
   </div>
-  <img src="img/feature_graphic.png" alt="오간정 앱 소개 그림: 오고 간 정을 잊지 않게" width="1024" height="500">
+  <img src="img/feature_graphic.png" alt="오간정 앱 소개 그림" width="1024" height="500">
  </div>
 </header>
 
 <section class="band">
  <div class="wrap film">
   <div>
-   <h2>40초로 먼저 만나보세요</h2>
-   <p class="sub">청첩장 문자 붙여넣기, 금액 안내, 갚을 정, 행사 모드까지. 오간정이 어떤 앱인지 영상으로 먼저 보고 시작해 주세요.</p>
+   <h2>50초 영상으로 먼저 만나보세요</h2>
+   <p class="sub">청첩장 문자 붙여넣기, 얼마 낼지 안내, 보낸 정과 받은 정 기록, 일정 찾기까지. 오간정이 어떤 앱인지 영상으로 먼저 보고 시작해 주세요.</p>
   </div>
   <div class="vid"><video src="video/oganjeong.mp4" poster="video/poster.jpg" controls playsinline preload="none" aria-label="오간정 소개 영상"></video></div>
  </div>
@@ -129,7 +121,7 @@ details p{color:var(--sub)}
 <section class="band">
  <div class="wrap">
   <h2>참여 방법</h2>
-  <p class="sub">한 단계씩 따라오세요. 오른쪽 그림의 주황 테두리가 누를 곳이에요.</p>
+  <p class="sub">한 단계씩 따라오세요. 오른쪽 그림의 파란 테두리가 누를 곳이에요.</p>
 
   <div class="step">
    <div>
@@ -140,8 +132,8 @@ details p{color:var(--sub)}
    </div>
    <div class="ph" aria-hidden="true">
     <div class="row" style="justify-content:space-between"><div class="bar" style="width:60%"></div><div class="av hl"></div></div>
-    <div style="border:1px solid #e3e7ef;border-radius:12px;padding:10px;margin-top:6px">
-     <div class="row"><div class="av"></div><div><b>내 이름</b><br><small class="hl" style="padding:1px 3px">myname@gmail.com</small></div></div>
+    <div style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:6px">
+     <div class="row"><div class="av"></div><div><b>홍길동</b><br><small class="hl" style="padding:1px 3px">example@gmail.com</small></div></div>
      <div class="bar" style="margin-top:10px"></div><div class="bar" style="margin-top:6px;width:70%"></div>
     </div>
     <div class="bar"></div><div class="bar" style="width:80%"></div>
@@ -152,13 +144,13 @@ details p{color:var(--sub)}
    <div>
     <span class="num">2</span>
     <h3>초대 링크에서 '테스터 되기'를 눌러요</h3>
-    <p>명단에 넣었다고 연락드리면 아래 버튼을 눌러 주세요. 웹 페이지가 열리면 <b>테스터 되기</b>를 누르면 돼요.</p>
-    <a class="btn" id="optin" href="#">테스트 참여하기</a>
+    <p>명단에 넣었다고 연락드리면 아래 버튼을 눌러 주세요. 새 창으로 웹 페이지가 열리면 <b>테스터 되기</b>를 누르면 돼요.</p>
+    <a class="btn play" id="optin" href="https://play.google.com/apps/testing/com.oganjeong.ogan_jeong" target="_blank" rel="noopener">테스트 참여하기</a>
     <div class="tip">"앱을 찾을 수 없음"이 나오면 아직 명단에 반영되기 전이에요. 30분쯤 뒤에 다시 눌러 주세요.</div>
    </div>
    <div class="ph" aria-hidden="true">
     <small>play.google.com</small>
-    <div class="row"><div class="ic">오간<i>정.</i></div><div><b>오간정</b><br><small>테스터 프로그램</small></div></div>
+    <div class="row"><div class="ic">오간정</div><div><b>오간정</b><br><small>테스터 프로그램</small></div></div>
     <div class="bar"></div><div class="bar" style="width:75%"></div>
     <div class="pbtn hl" style="margin-top:8px">테스터 되기</div>
     <div class="bar" style="margin-top:auto;width:50%"></div>
@@ -169,14 +161,14 @@ details p{color:var(--sub)}
    <div>
     <span class="num">3</span>
     <h3>Play 스토어에서 설치해요</h3>
-    <p>테스터가 되면 같은 페이지에 Google Play 다운로드 링크가 생겨요. 또는 아래 버튼으로 바로 가서 <b>설치</b>를 눌러 주세요.</p>
-    <a class="btn ghost" id="store" href="#">Play 스토어에서 열기</a>
-    <div class="tip">앱 이름 옆에 테스트 버전이라는 표시가 보여도 정상이에요.</div>
+    <p>테스터가 되면 같은 웹 페이지 아래에 <b>Google Play에서 다운로드</b> 링크가 생겨요. 그 링크를 눌러 <b>설치</b>하면 돼요.</p>
+    <a class="btn ghost play" id="store" href="https://play.google.com/store/apps/details?id=com.oganjeong.ogan_jeong" target="_blank" rel="noopener">Play 스토어에서 열기</a>
+    <div class="tip warn">2단계 '테스터 되기'를 누르기 전에는 이 버튼이 "앱을 찾을 수 없음" 오류를 보여요. 꼭 2단계를 먼저 해 주세요. 그래도 오류가 나면 Play 스토어 앱을 껐다 켠 뒤 다시 눌러 주세요.</div>
    </div>
    <div class="ph" aria-hidden="true">
-    <div class="row"><div class="ic">오간<i>정.</i></div><div><b>오간정 - 축의금·경조사 장부</b><br><small>테스트 버전</small></div></div>
+    <div class="row"><div class="ic">오간정</div><div><b>오간정</b><br><small>테스트 버전</small></div></div>
     <div class="pbtn hl">설치</div>
-    <div class="row" style="gap:6px"><div style="flex:1;aspect-ratio:9/16;background:#e8ecf3;border-radius:6px"></div><div style="flex:1;aspect-ratio:9/16;background:#e8ecf3;border-radius:6px"></div><div style="flex:1;aspect-ratio:9/16;background:#e8ecf3;border-radius:6px"></div></div>
+    <div class="row" style="gap:6px"><div style="flex:1;aspect-ratio:9/16;background:var(--pale);border-radius:6px"></div><div style="flex:1;aspect-ratio:9/16;background:var(--pale);border-radius:6px"></div><div style="flex:1;aspect-ratio:9/16;background:var(--pale);border-radius:6px"></div></div>
     <div class="bar"></div>
    </div>
   </div>
@@ -191,9 +183,9 @@ details p{color:var(--sub)}
     </div>
    </div>
    <div class="ph" aria-hidden="true" style="justify-content:center;align-items:center;text-align:center">
-    <div class="ic" style="width:64px;height:64px;font-size:15px">오간<i>정.</i></div>
+    <div class="ic" style="width:64px;height:64px;font-size:14px">오간정</div>
     <b style="font-size:14px">휴대폰에 그대로 두기</b>
-    <small>알림이 오면 한 번씩 열어 보기</small>
+    <small>틈날 때 한 번씩 열어 보기</small>
    </div>
   </div>
  </div>
@@ -202,13 +194,13 @@ details p{color:var(--sub)}
 <section class="band alt">
  <div class="wrap">
   <h2>설치했다면, 이것만 해 봐도 충분해요</h2>
-  <p class="sub">화면 속 이름과 금액은 예시예요. 처음 열면 앱이 쓰는 법을 차례로 알려줘요.</p>
+  <p class="sub">화면 속 이름과 금액은 예시예요.</p>
   <ol class="try">
    <li><b>하나</b><span>받았던 청첩장이나 부고 문자를 복사해서 홈의 <b>청첩장·부고</b>에 붙여넣어 보세요. 날짜와 장소가 일정으로 들어가요.</span></li>
-   <li><b>둘</b><span>홈의 <b>기록</b>을 눌러 예전에 낸 축의금 하나를 남겨 보세요. 누구에게, 무슨 일로, 얼마를 세 번만 누르면 돼요.</span></li>
+   <li><b>둘</b><span>홈의 <b>기록</b>을 눌러 예전에 보낸 정 하나를 남겨 보세요. 누구에게, 무슨 일로, 얼마를 차례로 고르면 돼요.</span></li>
    <li><b>셋</b><span>어색한 문구, 헷갈린 버튼, 앱이 멈춘 순간이 있으면 화면을 캡처해 두세요. 그게 제일 큰 도움이에요.</span></li>
   </ol>
-  <div class="shots" id="shots"></div>
+  <div class="gal" id="gal"></div>
   <div class="nav"><button type="button" id="prev" aria-label="이전 화면">‹</button><button type="button" id="next" aria-label="다음 화면">›</button></div>
  </div>
 </section>
@@ -227,6 +219,7 @@ details p{color:var(--sub)}
 <section class="band alt">
  <div class="wrap">
   <h2>자주 묻는 질문</h2>
+  <details><summary>'Play 스토어에서 열기'를 누르면 오류가 나요</summary><p>두 가지 경우가 대부분이에요. 첫째, 2단계 '테스터 되기'를 아직 누르지 않았다면 스토어에서 앱이 보이지 않아요. 둘째, 이 안내를 카톡 안이나 다른 사이트 안에서 열었다면 링크가 막힐 수 있어요. 버튼을 길게 눌러 링크를 복사한 뒤 Chrome에 붙여넣거나, 테스터 페이지의 'Google Play에서 다운로드' 링크로 들어가 주세요.</p></details>
   <details><summary>돈이 들거나 결제가 필요한가요?</summary><p>아니요. 모든 기능이 무료이고 결제 화면도 없어요. 홈 맨 아래와 일정 탭에 광고가 하나씩 나와요.</p></details>
   <details><summary>제가 적은 기록이 어딘가로 가나요?</summary><p>아니요. 회원 가입도 서버도 없어서, 적은 내용은 휴대폰 안에만 암호화되어 저장돼요. 저도 볼 수 없어요. 그래도 테스트 중에는 예시 이름으로 적어 보셔도 괜찮아요.</p></details>
   <details><summary>'테스터 되기' 버튼이 안 보여요</summary><p>Play 스토어에 로그인된 계정과 저에게 알려준 Gmail이 다른 경우가 대부분이에요. 웹 페이지 오른쪽 위에서 계정을 바꾸거나, 맞는 주소를 다시 알려주세요.</p></details>
@@ -244,25 +237,14 @@ details p{color:var(--sub)}
 
 <script>
 {
- const OPTIN='https://play.google.com/apps/testing/com.oganjeong.ogan_jeong';
- const STORE='https://play.google.com/store/apps/details?id=com.oganjeong.ogan_jeong';
- document.getElementById('optin').href=OPTIN;
- document.getElementById('store').href=STORE;
- const shots=[
-  ['screenshot_1','홈','다가오는 경조사와 올해 오간 정을 한눈에'],
-  ['screenshot_2','청첩장·부고 붙여넣기','문자 속 날짜·장소·계좌를 찾아 일정으로'],
-  ['screenshot_3','얼마 낼지 안내','예전에 받은 정을 근거로 금액을 알려줘요'],
-  ['screenshot_4','기록하기','누구에게 → 무슨 일로 → 얼마를'],
-  ['screenshot_6','행사 모드','내 결혼식·장례식 날 받은 정을 연속 기록'],
-  ['screenshot_8','내 휴대폰 안에만','서버 없음, 암호화 저장, 앱 잠금']
- ];
- const box=document.getElementById('shots');
- box.innerHTML=shots.map(([f,t,d])=>`<figure class="shot"><img src="img/${f}.png" alt="${t} 화면" loading="lazy" width="1080" height="1920"><figcaption><b>${t}</b><span class="sub">${d}</span></figcaption></figure>`).join('');
- const move=dir=>{const w=box.querySelector('.shot').offsetWidth+14;box.scrollBy({left:dir*w,behavior:'smooth'})};
+ document.querySelectorAll('a.play').forEach(a=>{a.target='_blank';a.rel='noopener'});
+ const gal=['오고 간 정을 잊지 않게','청첩장 문자가 바로 일정으로','얼마 낼지, 근거와 함께','세 번 누르면 기록 끝','챙겨야 할 분을 먼저','내 행사는 행사 모드로','친구 결혼식 접수도 정확하게','기록은 내 휴대폰 안에만'];
+ const box=document.getElementById('gal');
+ box.innerHTML=gal.map((t,i)=>`<figure><img src="img/detail_${i+1}.png" alt="${t}" width="720" height="1280" loading="lazy"></figure>`).join('');
+ const move=d=>{const f=box.querySelector('figure');box.scrollBy({left:d*(f.offsetWidth+14),behavior:'smooth'})};
  document.getElementById('prev').addEventListener('click',()=>move(-1));
  document.getElementById('next').addEventListener('click',()=>move(1));
- box.tabIndex=0;
- box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+ box.tabIndex=0;box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
 }
 </script>
 </body>

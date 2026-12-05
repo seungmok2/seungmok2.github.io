@@ -4,92 +4,117 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오간정 - 축의금·경조사 장부</title>
-<meta name="description" content="청첩장·부고 문자를 붙여넣으면 일정이 되고, 다음에 얼마를 낼지 알려주는 경조사 장부. 무료, 회원 가입 없이 내 폰에만 저장해요.">
+<meta name="description" content="청첩장·부고 문자를 붙여넣으면 일정이 되고, 다음에 낼 금액을 예전 기록을 근거로 알려주는 경조사 장부. 회원가입 없이 내 폰에만 저장해요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seungmok2.github.io/OGANJEONG/">
 <meta property="og:title" content="오간정 - 오고 간 정을 잊지 않게">
-<meta property="og:description" content="청첩장 문자는 일정으로, 축의금은 근거와 함께. 무료 경조사 장부 앱">
+<meta property="og:description" content="청첩장 문자는 일정으로, 다음에 낼 금액은 근거와 함께. 경조사 장부 앱">
 <meta property="og:image" content="https://seungmok2.github.io/OGANJEONG/img/feature_graphic.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
-<meta name="theme-color" content="#1F4FE0">
+<meta name="theme-color" content="#0B3FA3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 앱처럼 다정하고 단정한 해요체. 과장 없이 실제 기능만
-   IDEA: 앱의 파란 대표 카드가 그대로 웹으로 펼쳐진 소개 책자
-   PICTURE: 첫 화면 오른쪽에 실제 홈 화면, 기능마다 실제 앱 화면
-   COLOUR and TYPE: 오간정 파랑 #1F4FE0, 흰 바탕, #F4F6FA 띠 / Noto Sans KR 4단계
-   LAYOUT: 첫 화면 파란 띠(글 + 휴대폰), 공감 3칸, 기능은 글과 화면이 번갈아, 760px 아래는 세로로 */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1420);--band:light-dark(#F4F6FA,#161d2c);--card:light-dark(#ffffff,#1b2335);
---ink:light-dark(#141821,#eef1f7);--sub:light-dark(#5b6475,#a8b1c4);--line:light-dark(#e3e7ef,#2a3449);
---blue:#1F4FE0;--blue2:light-dark(#E6EDFF,#22336b);--blueInk:light-dark(#1F4FE0,#9db6ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: 앱과 같은 다정한 해요체, 실제 기능만
+   IDEA: 앱의 코발트 대표 카드가 그대로 펼쳐진 소개 책자
+   PICTURE: 첫 화면에 실제 시작 화면, 기능마다 실제 앱 화면
+   COLOUR and TYPE: 코발트 #0B3FA3 한 가지, 흰 바탕, 짙은 #14161C 띠 / Pretendard 또는 Noto Sans KR 500·700
+   LAYOUT: 평평한 면과 선만, 그림자·그라데이션 없음, 760px 아래에서 세로로 */
+:root{color-scheme:light;
+--bg:#FFFFFF;--alt:#E7EEFF;--ink:#0A0A0A;--sub:#3F4651;--line:#E3E7EE;
+--blue:#0B3FA3;--deep:#082F7A;--bright:#2A5BD0;--pale:#E7EEFF;--dark:#14161C;--red:#D92D20}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
-a{color:var(--blueInk)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 Pretendard,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--blue)}
 img{display:block;max-width:100%;height:auto}
+b,strong{font-weight:700}
 .wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
-.band{padding:clamp(48px,7vw,96px) 0}.band.alt{background:var(--band)}
-h1{font-size:clamp(36px,6vw,52px);line-height:1.12;margin:0 0 16px;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.band{padding:clamp(48px,7vw,96px) 0}.band.alt{background:var(--alt)}
+.band.line{border-top:1px solid var(--line)}
+h1{font-size:clamp(36px,6vw,52px);line-height:1.15;margin:0 0 16px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.25;margin:0 0 12px;font-weight:700;text-wrap:balance}
 p{margin:0 0 10px}.sub{color:var(--sub)}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;text-decoration:none;color:var(--ink)}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.5px;text-decoration:none;color:var(--ink)}
 .logo i{color:var(--blue);font-style:normal}
 .cta{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:16px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 .cta.sm{gap:0;min-height:40px;padding:0 16px;font-size:15px;border-radius:12px}
 .cta.w{background:#fff;color:var(--blue)}
-.cta:focus-visible{outline:3px solid #9db6ff;outline-offset:3px}
+.cta:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
 .cta svg{width:20px;height:20px;flex:none}
+/* 휴대폰 틀 (평평하게) */
+.ph{border:8px solid var(--dark);border-radius:40px;overflow:hidden;background:#fff;max-width:340px;margin:0 auto}
+.ph img{width:100%}
+.ph.cut{max-height:640px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pair .ph{max-width:260px}
+/* 첫 화면 */
 .hero{background:var(--blue);color:#fff;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;padding-top:clamp(32px,4vw,56px)}
 .hero .txt{align-self:center;padding-bottom:clamp(40px,6vw,80px)}
-.hero .pill{display:inline-block;background:rgba(255,255,255,.16);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:500;margin-bottom:18px}
-.hero p{color:#dfe7ff;font-size:18px;max-width:30em}
-.hero .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:14px;color:#c9d6ff}
-.hero .meta span::before{content:"✓ ";color:#fff}
-.ios{font-size:14px;color:#c9d6ff;margin-top:10px}
-.phone{background:#fff;border-radius:34px 34px 0 0;padding:10px 10px 0;box-shadow:0 -20px 60px rgba(0,0,0,.18);max-width:360px;max-height:540px;overflow:hidden;margin-left:auto;width:100%}
-.phone img{border-radius:26px 26px 0 0;mask-image:linear-gradient(#000 80%,transparent);-webkit-mask-image:linear-gradient(#000 80%,transparent)}
+.hero .pill{display:inline-block;background:var(--deep);border-radius:99px;padding:5px 14px;font-size:14px;margin-bottom:18px}
+.hero p{color:var(--pale);font-size:18px;max-width:30em}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:14px;color:var(--pale)}
+.hero .meta span+span::before{content:"·";margin-right:16px}
+.ios{font-size:14px;color:var(--pale);margin-top:10px}
+.hero .ph{border-bottom:0;border-radius:40px 40px 0 0;max-height:560px;max-width:320px;margin-left:auto}
+/* 영상 */
 .film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,64px);align-items:center}
-.film blockquote{margin:0;font-size:clamp(26px,3.6vw,34px);font-weight:800;line-height:1.45}
-.film blockquote span{color:var(--blueInk)}
-.vid{position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 24px 50px rgba(31,79,224,.18)}
+.film blockquote{margin:0;font-size:clamp(26px,3.6vw,34px);font-weight:700;line-height:1.45}
+.film blockquote span{color:var(--blue)}
+.vid{border-radius:28px;overflow:hidden;background:var(--dark);aspect-ratio:9/16}
 .vid video{display:block;width:100%;height:100%;object-fit:cover}
-@media(max-width:760px){.film{grid-template-columns:1fr}.vid{max-width:320px;margin:0 auto;width:100%}}
+/* 공감 */
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.pains div{background:var(--card);border-radius:20px;padding:22px}
+.pains div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
 .pains b{display:block;font-size:18px;margin-bottom:6px}
-.q{font-size:28px;line-height:1;color:var(--blueInk);font-weight:800;margin-bottom:10px}
+.q{font-size:28px;line-height:1;color:var(--blue);font-weight:700;margin-bottom:10px}
+/* 기능 */
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(28px,4vw,48px) 0}
 .feat+.feat{border-top:1px solid var(--line)}
 .feat:nth-child(even) .shot{order:-1}
-.tag{display:inline-block;background:var(--blue2);color:var(--blueInk);font-weight:700;font-size:13px;border-radius:8px;padding:3px 10px;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--pale);color:var(--blue);font-weight:700;font-size:13px;border-radius:99px;padding:4px 12px 4px 4px;margin-bottom:12px}
+.tag i{font-style:normal;display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:11px}
 .feat ul{padding:0;margin:14px 0 0;list-style:none;display:grid;gap:8px}
-.feat li{padding-left:22px;position:relative;color:var(--sub)}
-.feat li::before{content:"";position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
-.shot{background:var(--band);border-radius:28px;padding:28px 28px 0;overflow:hidden;max-height:520px}
-.shot img{width:100%;max-width:340px;margin:0 auto;border-radius:22px 22px 0 0;mask-image:linear-gradient(#000 78%,transparent);-webkit-mask-image:linear-gradient(#000 78%,transparent)}
-.safe{background:var(--blue);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-.safe p{color:#dfe7ff}
-.safe ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.safe li{background:rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.feat li{padding-left:20px;position:relative;color:var(--sub)}
+.feat li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.feat li q{quotes:"\201C" "\201D";color:var(--ink);font-weight:700}
+.shot{background:var(--pale);border-radius:28px;padding:28px}
+/* 하단 탭 그림 */
+.navbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px 6px 12px;max-width:380px;margin:18px 0 0}
+.navbar span{text-align:center;font-size:13px;color:var(--sub)}
+.navbar .mid{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--blue);font-weight:700}
+.navbar .mid b{display:flex;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:30px;margin-top:-30px;border:4px solid #fff}
+/* 위젯 */
+.widget-area{background:var(--blue);border-radius:28px;padding:clamp(24px,5vw,48px);display:grid;place-items:center}
+.widget{background:#fff;border-radius:26px;padding:20px 22px;width:100%;max-width:360px}
+.widget .wl{font-weight:700;font-size:18px}.widget .wl i{color:var(--blue);font-style:normal}
+.widget .wt{font-size:13px;color:var(--sub);margin:2px 0 10px}
+.widget .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.widget .row b{font-size:13px;color:var(--blue);background:var(--pale);border-radius:99px;padding:2px 10px}
+.homegrid{display:grid;grid-template-columns:repeat(4,56px);gap:18px;justify-content:center;margin-top:22px}
+.homegrid span{width:56px;height:56px;border-radius:16px;background:var(--deep)}
+/* 갤러리 */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:20px}
+.gal figure{flex:0 0 min(260px,72%);scroll-snap-align:start;margin:0}
+.gal img{width:100%;border-radius:20px;border:1px solid var(--line)}
+.galnav{display:flex;gap:8px;justify-content:flex-end}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.galnav button:focus-visible{outline:3px solid var(--bright)}
+/* 안심 */
+.safe{background:var(--dark);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:center}
+.safe p{color:#C9CED8}
+.safe ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.safe li{background:#1F2229;border-radius:14px;padding:14px 16px}
 .safe li b{display:block;color:#fff}
-.safe li span{color:#dfe7ff;font-size:15px}
-.details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
-.dt{background:var(--card);border-radius:24px;overflow:hidden;border:1px solid var(--line)}
-.dt img{width:100%;aspect-ratio:1}
-.dt div{padding:18px 20px 22px}
-.dt b{display:block;font-size:18px;margin-bottom:4px}
-.dt span{color:var(--sub);font-size:15px}
-@media(max-width:900px){.details{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.details{grid-template-columns:1fr}}
+.safe li span{color:#C9CED8;font-size:15px}
+.safe .ph{max-width:260px;border-color:#2A2D35}
+/* 질문 */
 .faq{max-width:760px}
-details{background:var(--card);border-radius:14px;padding:4px 18px;margin-top:10px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-top:10px}
 summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}
 details p{color:var(--sub)}
 .end{text-align:center}
@@ -99,10 +124,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 footer a{color:var(--sub)}
 @media(max-width:760px){
  .hero .wrap{grid-template-columns:1fr;gap:8px}.hero .txt{padding-bottom:12px}
- .phone{margin:0 auto;max-width:320px}
+ .hero .ph{margin:0 auto;max-width:280px;max-height:420px}
+ .film{grid-template-columns:1fr}.vid{max-width:320px;margin:0 auto;width:100%}
  .pains{grid-template-columns:1fr}
  .feat{grid-template-columns:1fr}.feat:nth-child(even) .shot{order:0}
- .shot{max-height:420px;padding:20px 20px 0}
+ .shot{padding:18px}.ph.cut{max-height:520px}
  .safe{grid-template-columns:1fr}
  .top .cta.sm span{display:none}
 }
@@ -123,12 +149,12 @@ footer a{color:var(--sub)}
   <div class="txt">
    <span class="pill">축의금·부의금 경조사 장부</span>
    <h1>오고 간 정을<br>잊지 않게</h1>
-   <p>청첩장·부고 문자를 붙여넣으면 일정이 되고, 다음에 얼마를 낼지 근거와 함께 알려줘요. 기록은 세 번 누르면 끝나요.</p>
+   <p>청첩장·부고 문자를 붙여넣으면 일정이 되고, 다음에 낼 금액을 예전 기록을 근거로 알려줘요. 기록은 30초면 끝나요.</p>
    <a class="cta w play" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17l9-8.5-9-8.5Zm10.4 7.2L6.6 3.3l10 5.7-2.2 1.7Zm0 2.6 2.2 1.7-10 5.7 7.8-7.4Zm3.5-3.4 2.6 1.5c.7.4.7 1.4 0 1.8l-2.6 1.5-2.5-2.4 2.5-2.4Z"/></svg>Google Play에서 받기</a>
-   <div class="meta"><span>무료</span><span>회원 가입 없음</span><span>내 폰에만 저장</span></div>
+   <div class="meta"><span>무료</span><span>회원가입 없음</span><span>내 폰에만 저장</span></div>
    <p class="ios" id="ios" hidden>아이폰 버전은 준비 중이에요. 출시되면 이 페이지에서 알려드릴게요.</p>
   </div>
-  <div class="phone"><img src="img/phone_1.png" alt="오간정 홈 화면: 다가오는 결혼식 카드와 올해 오간 정" width="960" height="1520"></div>
+  <div class="ph"><img src="img/phone_13.png" alt="오간정 시작 화면: 오고 간 정을 한곳에 남겨 보세요" width="720" height="1560"></div>
  </div>
 </section>
 
@@ -136,7 +162,7 @@ footer a{color:var(--sub)}
  <div class="wrap film">
   <div>
    <blockquote>청첩장 받을 때마다<br>카톡 뒤지던 일,<br><span>이제 그만.</span></blockquote>
-   <p class="sub" style="margin-top:16px">문자 붙여넣기부터 금액 안내, 갚을 정, 행사 모드까지. 40초 영상으로 오간정을 만나보세요.</p>
+   <p class="sub" style="margin-top:16px">문자 붙여넣기부터 금액 안내, 주고받은 정, 일정 찾기까지. 50초 영상으로 오간정을 만나보세요.</p>
   </div>
   <div class="vid"><video src="video/oganjeong.mp4" poster="video/poster.jpg" controls playsinline preload="none" aria-label="오간정 소개 영상"></video></div>
  </div>
@@ -154,14 +180,156 @@ footer a{color:var(--sub)}
 </section>
 
 <section class="band">
- <div class="wrap" id="feats"></div>
+ <div class="wrap">
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>1</i>홈</span>
+    <h2>다가오는 경조사와<br>낼 금액을 한눈에</h2>
+    <ul>
+     <li>맨 위 한 줄로 이번 주 일정을 알려줘요. 예: <q>이번 주 경조사 2건이 있어요!</q> <q>예상 15만원이에요</q></li>
+     <li>코발트 대표 카드에 D-day와 날짜·장소, <q>10만원을 권해요</q>와 근거 <q>내 결혼식 때 10만원을 받았어요</q></li>
+     <li>바로가기: 기록 · 청첩장·부고 · 행사 모드 · 갚을 정</li>
+     <li>곧 다가와요: 종류 색 점, 일정 이름, D-day를 한 줄씩</li>
+    </ul>
+   </div>
+   <div class="shot"><div class="ph cut"><img src="img/phone_1.png" alt="오간정 홈 화면" width="720" height="1560" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>2</i>청첩장·부고</span>
+    <h2>문자를 붙여넣으면<br>바로 일정이 돼요</h2>
+    <ul>
+     <li>받은 문자를 공유하거나 붙여넣으면 종류·주인공·날짜·시간·장소·주소·계좌를 찾아요</li>
+     <li>틀린 칸은 그 자리에서 바로 고칠 수 있어요</li>
+     <li>전화번호와 가족 연락처는 저장하지 않아요</li>
+     <li>부고는 발인일 기준으로 알려드려요</li>
+    </ul>
+   </div>
+   <div class="shot"><div class="ph cut"><img src="img/phone_2.png" alt="문자에서 이런 내용을 찾았어요 화면" width="720" height="1255" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>3</i>다음에 낼 금액 안내</span>
+    <h2>얼마 낼지,<br>근거와 함께</h2>
+    <ul>
+     <li>그분과 예전에 주고받은 정을 바탕으로 금액을 권해요</li>
+     <li>권하는 이유를 함께 보여줘요. <q>내 결혼식 때 10만원을 받았어요</q></li>
+     <li>+3만 · +5만 · +10만 버튼으로 금액을 바로 조정해요</li>
+    </ul>
+   </div>
+   <div class="shot"><div class="ph cut"><img src="img/phone_3.png" alt="얼마를 보냈나요 화면과 10만원을 권해요 안내" width="720" height="1255" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>4</i>일정 상세</span>
+    <h2>자세히 보고,<br>주고받은 정까지</h2>
+    <ul>
+     <li>일시 · 장소(지도 ›) · 계좌(복사 ›)를 표로 정리해요</li>
+     <li><q>복사하고 송금 앱 열기</q>로 계좌 복사와 송금을 한 번에</li>
+     <li><b>자세히 / 주고받은 정</b> 탭으로 그분과의 기록을 바로 봐요. 예: <q>받은 정이 50,000원 더 많아요</q></li>
+     <li>아래 고정된 <q>기록하기</q> 버튼으로 바로 남겨요</li>
+    </ul>
+   </div>
+   <div class="shot"><div class="pair">
+    <div class="ph cut"><img src="img/phone_4.png" alt="일정 상세 자세히 탭" width="720" height="1560" loading="lazy"></div>
+    <div class="ph cut"><img src="img/phone_5.png" alt="일정 상세 주고받은 정 탭" width="720" height="1560" loading="lazy"></div>
+   </div></div>
+  </div>
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>5</i>일정 찾기</span>
+    <h2>달력과 목록,<br>지난 일정까지 찾기</h2>
+    <ul>
+     <li>일정 탭에서 달력과 목록을 한 화면에 봐요</li>
+     <li>위쪽 <b>일정 찾기</b> 칸에 이름·행사·장소를 넣으면 지난 일정까지 찾아요</li>
+     <li>지난 일정 보기, 음력 기념일 모아 보기도 있어요</li>
+    </ul>
+   </div>
+   <div class="shot"><div class="pair">
+    <div class="ph cut"><img src="img/phone_6.png" alt="일정 탭 달력과 목록" width="720" height="1560" loading="lazy"></div>
+    <div class="ph cut"><img src="img/phone_7.png" alt="일정 찾기 결과" width="720" height="1560" loading="lazy"></div>
+   </div></div>
+  </div>
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>6</i>가운데 기록 버튼</span>
+    <h2>어디서든<br>가운데 + 하나로 기록</h2>
+    <ul>
+     <li>하단 탭은 홈 · 일정 · 기록 · 장부 · 사람</li>
+     <li>가운데 위로 솟은 코발트 + 버튼을 누르면 바로 기록을 시작해요</li>
+     <li>누구에게 → 무슨 일로 → 얼마를, 세 단계면 끝</li>
+    </ul>
+    <div class="navbar" aria-label="하단 탭: 홈, 일정, 기록, 장부, 사람">
+     <span>홈</span><span>일정</span><span class="mid"><b>+</b>기록</span><span>장부</span><span>사람</span>
+    </div>
+   </div>
+   <div class="shot"><div class="ph cut"><img src="img/phone_8.png" alt="무슨 일인가요 단계 화면" width="720" height="1255" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>7</i>갚을 정</span>
+    <h2>챙겨야 할 분을<br>먼저 알려줘요</h2>
+    <ul>
+     <li>받은 정이 더 큰 분부터 차액 순으로 보여줘요</li>
+     <li>그분께 받은 기록이 함께 보여서 바로 기록할 수 있어요</li>
+    </ul>
+   </div>
+   <div class="shot"><div class="ph cut"><img src="img/phone_9.png" alt="아직 갚지 못한 분 목록" width="720" height="1255" loading="lazy"></div></div>
+  </div>
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>8</i>행사 모드 · 대신 접수</span>
+    <h2>내 행사도, 친구 접수도<br>정확하게</h2>
+    <ul>
+     <li>내 행사 날엔 행사 모드로 받은 정을 연속으로 기록하고, 감사 인사까지</li>
+     <li>친구 결혼식 접수는 여러 명이 함께 접수하고 합계를 맞춰요</li>
+     <li>접수한 사람끼리 파일을 주고받아 하나로 합쳐요</li>
+    </ul>
+   </div>
+   <div class="shot"><div class="pair">
+    <div class="ph cut"><img src="img/phone_10.png" alt="행사 모드 화면" width="720" height="1255" loading="lazy"></div>
+    <div class="ph cut"><img src="img/phone_11.png" alt="대신 접수 마무리 화면" width="720" height="1255" loading="lazy"></div>
+   </div></div>
+  </div>
+
+  <div class="feat">
+   <div>
+    <span class="tag"><i>9</i>홈 화면 위젯</span>
+    <h2>바탕화면에서<br>곧 다가올 일정만</h2>
+    <ul>
+     <li>휴대폰 바탕화면 위젯에 곧 다가오는 경조사를 최대 3개까지 보여줘요</li>
+     <li>종류와 날짜, D-day만 보이고 이름과 금액은 보이지 않아요</li>
+    </ul>
+   </div>
+   <div class="widget-area" aria-label="홈 화면 위젯 예시">
+    <div class="widget">
+     <div class="wl">오간정<i>.</i></div>
+     <div class="wt">곧 다가와요</div>
+     <div class="row"><span>결혼식 · 12월 13일 일</span><b>D-8</b></div>
+     <div class="row"><span>돌잔치 · 12월 20일 일</span><b>D-15</b></div>
+     <div class="row"><span>생신 · 12월 22일 화</span><b>D-17</b></div>
+    </div>
+    <div class="homegrid" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+   </div>
+  </div>
+
+ </div>
 </section>
 
 <section class="band alt">
  <div class="wrap">
-  <h2>작은 기능까지 꼼꼼하게</h2>
-  <p class="sub">경조사를 챙길 때 필요한 순간마다 손이 덜 가도록 만들었어요.</p>
-  <div class="details" id="details"></div>
+  <h2>한눈에 보는 오간정</h2>
+  <p class="sub">화면 속 이름과 금액은 모두 예시예요.</p>
+  <div class="gal" id="gal"></div>
+  <div class="galnav"><button type="button" id="prev" aria-label="이전 이미지">‹</button><button type="button" id="next" aria-label="다음 이미지">›</button></div>
  </div>
 </section>
 
@@ -170,14 +338,15 @@ footer a{color:var(--sub)}
   <div class="safe">
    <div>
     <h2>기록은 내 휴대폰 안에만</h2>
-    <p>누가 누구에게 얼마를 냈는지는 민감한 정보예요. 그래서 오간정은 서버도, 회원 가입도 없이 만들었어요. 개발자도 장부를 볼 수 없어요.</p>
+    <p>누가 누구에게 얼마를 냈는지는 민감한 정보예요. 그래서 오간정은 서버도, 회원가입도 없이 만들었어요. 장부는 어디에도 보내지 않아요.</p>
+    <ul>
+     <li><b>장부 전체 암호화</b><span>휴대폰 안 암호화 저장소에만 저장해요.</span></li>
+     <li><b>앱 잠금</b><span>비밀번호나 생체 인증으로 잠글 수 있어요.</span></li>
+     <li><b>지난 계좌·문자 자동 삭제</b><span>지난 행사의 계좌와 문자 원문은 30일 뒤 지워요.</span></li>
+     <li><b>폰을 바꿔도 그대로</b><span>비밀번호를 건 백업 파일로 옮겨요.</span></li>
+    </ul>
    </div>
-   <ul>
-    <li><b>장부 전체 암호화</b><span>휴대폰 안에 암호화해서 저장해요.</span></li>
-    <li><b>앱 잠금</b><span>비밀번호나 지문·얼굴로 잠글 수 있어요.</span></li>
-    <li><b>지난 계좌·문자 자동 삭제</b><span>지난 행사의 계좌와 문자 원문은 30일 뒤 지워요.</span></li>
-    <li><b>폰을 바꿔도 그대로</b><span>비밀번호를 건 백업 파일로 옮겨요.</span></li>
-   </ul>
+   <div class="ph"><img src="img/phone_12.png" alt="설정 화면: 보안과 개인정보, 데이터 관리, 알림" width="720" height="1560" loading="lazy"></div>
   </div>
  </div>
 </section>
@@ -185,9 +354,9 @@ footer a{color:var(--sub)}
 <section class="band alt">
  <div class="wrap faq">
   <h2>자주 묻는 질문</h2>
-  <details><summary>정말 무료인가요?</summary><p>네, 모든 기능을 무료로 쓸 수 있어요. 홈 화면 맨 아래와 일정 탭 달력 아래에 광고가 나오며, 장부 내용은 광고에 쓰지 않아요.</p></details>
+  <details><summary>정말 무료인가요?</summary><p>네, 모든 기능을 무료로 쓸 수 있어요. 홈 화면 맨 아래와 일정 탭에 Google 광고가 나오며, 장부 내용은 광고에 쓰지 않아요.</p></details>
   <details><summary>아이폰에서도 쓸 수 있나요?</summary><p>지금은 안드로이드(Android 7.0 이상)만 지원해요. 아이폰 버전은 준비 중이에요.</p></details>
-  <details><summary>휴대폰을 바꾸면 기록은요?</summary><p>설정에서 비밀번호를 건 백업 파일을 만들어 새 휴대폰으로 옮기면 그대로 이어서 쓸 수 있어요. 서버에 저장하지 않으니 백업은 꼭 직접 해 두세요.</p></details>
+  <details><summary>휴대폰을 바꾸면 기록은요?</summary><p>설정의 데이터 관리에서 비밀번호를 건 백업 파일을 만들어 새 휴대폰으로 옮기면 그대로 이어서 쓸 수 있어요. 서버에 저장하지 않으니 백업은 꼭 직접 해 두세요.</p></details>
   <details><summary>인터넷은 언제 쓰나요?</summary><p>내가 확인한 모바일 청첩장·부고 링크의 글을 가져올 때와 광고를 보여줄 때만 써요. 장부 내용은 어디에도 보내지 않아요.</p></details>
   <details><summary>가족과 함께 기록할 수 있나요?</summary><p>행사 모드에서 가족 여러 명이 나눠 받은 기록을 파일로 주고받아 하나로 합칠 수 있어요.</p></details>
  </div>
@@ -196,7 +365,7 @@ footer a{color:var(--sub)}
 <section class="band">
  <div class="wrap end">
   <h2>오늘 받은 청첩장부터 넣어 보세요</h2>
-  <p class="sub">설치하고 처음 열면 예시 화면으로 쓰는 법을 차례로 알려드려요.</p>
+  <p class="sub">처음 열면 시작 화면에서 <b>오간정 시작하기</b>를 누르고, 쓰는 법을 차례로 안내받아요.</p>
   <a class="cta play" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17l9-8.5-9-8.5Zm10.4 7.2L6.6 3.3l10 5.7-2.2 1.7Zm0 2.6 2.2 1.7-10 5.7 7.8-7.4Zm3.5-3.4 2.6 1.5c.7.4.7 1.4 0 1.8l-2.6 1.5-2.5-2.4 2.5-2.4Z"/></svg>Google Play에서 받기</a>
  </div>
 </section>
@@ -213,25 +382,13 @@ footer a{color:var(--sub)}
  const STORE='https://play.google.com/store/apps/details?id=com.oganjeong.ogan_jeong';
  document.querySelectorAll('a.play').forEach(a=>{a.href=STORE;a.target='_blank';a.rel='noopener'});
  if(/iPhone|iPad|iPod/.test(navigator.userAgent))document.getElementById('ios').hidden=false;
- const feats=[
-  ['phone_2','청첩장·부고 붙여넣기','문자 그대로 붙여넣으면 일정이 돼요',['받은 문자를 공유하거나 붙여넣으면 날짜·장소·이름·계좌를 찾아요','모바일 청첩장·부고 링크도 글을 가져와 채워요','부고는 발인일 기준으로 알려드려요']],
-  ['phone_3','금액 안내','얼마 낼지, 근거와 함께',['그분께 예전에 받은 정, 내가 보낸 정을 바탕으로 금액을 안내해요','"내 결혼식 때 10만원을 받았어요"처럼 이유를 함께 보여줘요']],
-  ['phone_4','빠른 기록','세 번 누르면 기록 끝',['누구에게 → 무슨 일로 → 얼마를, 단계별로','연락처에서 고른 분만 가져와요','계좌 복사 후 송금 앱을 열고, 돌아오면 바로 기록']],
-  ['phone_5','갚을 정','챙겨야 할 분을 먼저',['받은 정이 더 큰 분을 차액 순으로 보여줘요','이름만 검색하면 그분과 주고받은 정을 한눈에']],
-  ['phone_6','행사 모드','내 행사는 행사 모드로',['결혼식·장례식 당일, 이름과 금액 버튼으로 받은 정을 연속 기록','감사 인사 문자를 여러 분께 한 번에']],
-  ['phone_7','대신 접수','친구 결혼식 접수도 정확하게',['봉투에 번호만 적고 접수, 이름과 금액은 나중에','여러 명이 QR이나 4자리 코드로 함께 접수하고 합계 맞추기','대신 접수한 기록은 내 장부와 섞이지 않아요']]
- ];
- const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- document.getElementById('feats').innerHTML=feats.map(([img,tag,title,pts])=>`<div class="feat"><div><span class="tag">${esc(tag)}</span><h2>${esc(title)}</h2><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><div class="shot"><img src="img/${img}.png" alt="${esc(tag)} 화면" width="960" height="1520" loading="lazy"></div></div>`).join('');
- const details=[
-  ['detail_1','이름으로 찾기','홈의 "찾기"에 이름만 치면 주고받은 정과 다음에 낼 금액이 바로 보여요.'],
-  ['detail_2','음력 기념일','부모님 생신, 제사처럼 음력 날짜를 넣으면 해마다 양력으로 바꿔 7일 전·하루 전에 알려줘요.'],
-  ['detail_3','송금하고 바로 기록','계좌를 복사해 송금 앱을 열고, 돌아오면 "방금 송금하셨나요?"로 한 번에 기록해요.'],
-  ['detail_4','감사 인사 한 번에','내 행사에 정을 보내준 분들을 골라 기본 문자 앱으로 한꺼번에 보내고, 보낸 분은 표시돼요.'],
-  ['detail_5','경조사 예절','봉투 쓰는 법, 인사말, 복장을 행사 종류별로 알려줘요. 인사말은 눌러서 복사해요.'],
-  ['detail_6','앱 잠금 · 글자 크게','비밀번호나 지문으로 잠그고, 글자를 크게 키워도 버튼과 금액이 잘리지 않아요.']
- ];
- document.getElementById('details').innerHTML=details.map(([img,t,d])=>`<article class="dt"><img src="img/${img}.png" alt="${esc(t)} 화면 예시" width="1040" height="1040" loading="lazy"><div><b>${esc(t)}</b><span>${esc(d)}</span></div></article>`).join('');
+ const gal=['오고 간 정을 잊지 않게','청첩장 문자가 바로 일정으로','얼마 낼지, 근거와 함께','세 번 누르면 기록 끝','챙겨야 할 분을 먼저','내 행사는 행사 모드로','친구 결혼식 접수도 정확하게','기록은 내 휴대폰 안에만'];
+ const box=document.getElementById('gal');
+ box.innerHTML=gal.map((t,i)=>`<figure><img src="img/detail_${i+1}.png" alt="${t}" width="720" height="1280" loading="lazy"></figure>`).join('');
+ const move=d=>{const f=box.querySelector('figure');box.scrollBy({left:d*(f.offsetWidth+14),behavior:'smooth'})};
+ document.getElementById('prev').addEventListener('click',()=>move(-1));
+ document.getElementById('next').addEventListener('click',()=>move(1));
+ box.tabIndex=0;box.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
 }
 </script>
 </body>
