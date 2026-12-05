@@ -46,7 +46,8 @@ p{margin:0 0 10px}.sub{color:var(--sub)}
 .cta:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
 .cta svg{width:20px;height:20px;flex:none}
 /* 휴대폰 틀 (평평하게) */
-.ph{border:8px solid var(--dark);border-radius:40px;overflow:hidden;background:#fff;max-width:340px;margin:0 auto}
+.ph{position:relative;border:4px solid var(--dark);border-radius:34px;overflow:hidden;background:#fff;max-width:340px;margin:0 auto;padding-top:22px}
+.ph::before{content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--dark)}
 .ph img{width:100%}
 .ph.cut{max-height:640px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -60,7 +61,8 @@ p{margin:0 0 10px}.sub{color:var(--sub)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:14px;color:var(--pale)}
 .hero .meta span+span::before{content:"·";margin-right:16px}
 .ios{font-size:14px;color:var(--pale);margin-top:10px}
-.hero .ph{border-bottom:0;border-radius:40px 40px 0 0;max-height:560px;max-width:320px;margin-left:auto}
+.hero .ph{background:var(--dark);border-bottom:0;border-radius:34px 34px 0 0;max-height:560px;max-width:320px;margin-left:auto}
+.hero .ph::before{background:#3A3D45}
 /* 영상 */
 .film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,64px);align-items:center}
 .film blockquote{margin:0;font-size:clamp(26px,3.6vw,34px);font-weight:700;line-height:1.45}
@@ -69,7 +71,7 @@ p{margin:0 0 10px}.sub{color:var(--sub)}
 .vid video{display:block;width:100%;height:100%;object-fit:cover}
 /* 공감 */
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.pains div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.pains>div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
 .pains b{display:block;font-size:18px;margin-bottom:6px}
 .q{font-size:28px;line-height:1;color:var(--blue);font-weight:700;margin-bottom:10px}
 /* 기능 */
@@ -128,7 +130,13 @@ footer a{color:var(--sub)}
  .film{grid-template-columns:1fr}.vid{max-width:320px;margin:0 auto;width:100%}
  .pains{grid-template-columns:1fr}
  .feat{grid-template-columns:1fr}.feat:nth-child(even) .shot{order:0}
- .shot{padding:18px}.ph.cut{max-height:520px}
+ .shot{padding:16px 0 14px;border-radius:24px}.ph.cut{max-height:600px}
+ .shot>.ph{width:calc(100% - 32px)}
+ .ph{border-width:3px;border-radius:28px;padding-top:18px}.ph::before{top:5px;width:8px;height:8px;margin-left:-4px}
+ .pair{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none}
+ .pair::-webkit-scrollbar{display:none}
+ .pair .ph{flex:0 0 84%;max-width:300px;scroll-snap-align:center;margin:0}
+ .shot:has(.pair)::after{content:"옆으로 넘기면 다음 화면이 보여요";display:block;text-align:center;font-size:13px;color:var(--deep);margin-top:10px}
  .safe{grid-template-columns:1fr}
  .top .cta.sm span{display:none}
 }

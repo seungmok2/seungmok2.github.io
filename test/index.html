@@ -45,20 +45,21 @@ p{margin:0 0 10px}.sub{color:var(--sub)}
 .tip{font-size:14px;color:var(--sub);background:var(--band);border-radius:12px;padding:10px 12px;margin-top:12px}
 .tip.warn{background:var(--pale);color:var(--deep)}
 /* 미니 휴대폰: 평면 */
-.ph{width:200px;margin:0 auto;aspect-ratio:9/16;border:7px solid var(--dark);border-radius:30px;background:#fff;color:var(--ink);padding:14px 12px;display:flex;flex-direction:column;gap:8px;font-size:12px;overflow:hidden}
+.ph{width:200px;margin:0 auto;aspect-ratio:9/19;border:4px solid var(--dark);border-radius:30px;background:#fff;color:var(--ink);padding:26px 12px 14px;position:relative;display:flex;flex-direction:column;gap:8px;font-size:12px;overflow:hidden}
+.ph::before{content:"";position:absolute;top:8px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--dark)}
 .ph .bar{height:8px;border-radius:4px;background:#EDF0F5}
 .ph .row{display:flex;align-items:center;gap:8px}
 .ph .av{width:30px;height:30px;border-radius:50%;background:var(--pale);flex:none}
 .ph .hl{outline:3px solid var(--bright);outline-offset:2px;border-radius:8px}
 .ph .pbtn{background:var(--blue);color:#fff;border-radius:9px;text-align:center;padding:8px;font-weight:700}
-.ph .ic{width:46px;height:46px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+.ph .ic{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:block;flex:none;background:#fff}
 .ph small{color:var(--sub);font-size:11px}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;max-width:340px}
 .days span{aspect-ratio:1;border-radius:10px;background:var(--pale);color:var(--blue);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .days span:last-child{background:var(--blue);color:#fff}
 /* 영상 */
 .film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center}
-.vid{border:8px solid var(--dark);border-radius:36px;overflow:hidden;background:var(--dark);aspect-ratio:9/16}
+.vid{border:4px solid var(--dark);border-radius:34px;overflow:hidden;background:var(--dark);aspect-ratio:9/16}
 .vid video{display:block;width:100%;height:100%;object-fit:cover}
 /* 해 볼 것 */
 .try{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
@@ -66,7 +67,7 @@ p{margin:0 0 10px}.sub{color:var(--sub)}
 .try li b:first-child{color:var(--blue);flex:none}
 /* 갤러리 */
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;margin-top:18px}
-.gal figure{flex:0 0 min(240px,72%);scroll-snap-align:start;margin:0}
+.gal figure{flex:0 0 min(300px,86%);scroll-snap-align:start;margin:0}
 .gal img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
 .nav{display:flex;gap:8px;justify-content:flex-end}
 .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:18px;cursor:pointer}
@@ -150,7 +151,7 @@ details p{color:var(--sub)}
    </div>
    <div class="ph" aria-hidden="true">
     <small>play.google.com</small>
-    <div class="row"><div class="ic">오간정</div><div><b>오간정</b><br><small>테스터 프로그램</small></div></div>
+    <div class="row"><img class="ic" src="img/icon.png" alt="" width="192" height="192"><div><b>오간정</b><br><small>테스터 프로그램</small></div></div>
     <div class="bar"></div><div class="bar" style="width:75%"></div>
     <div class="pbtn hl" style="margin-top:8px">테스터 되기</div>
     <div class="bar" style="margin-top:auto;width:50%"></div>
@@ -166,7 +167,7 @@ details p{color:var(--sub)}
     <div class="tip warn">2단계 '테스터 되기'를 누르기 전에는 이 버튼이 "앱을 찾을 수 없음" 오류를 보여요. 꼭 2단계를 먼저 해 주세요. 그래도 오류가 나면 Play 스토어 앱을 껐다 켠 뒤 다시 눌러 주세요.</div>
    </div>
    <div class="ph" aria-hidden="true">
-    <div class="row"><div class="ic">오간정</div><div><b>오간정</b><br><small>테스트 버전</small></div></div>
+    <div class="row"><img class="ic" src="img/icon.png" alt="" width="192" height="192"><div><b>오간정</b><br><small>테스트 버전</small></div></div>
     <div class="pbtn hl">설치</div>
     <div class="row" style="gap:6px"><div style="flex:1;aspect-ratio:9/16;background:var(--pale);border-radius:6px"></div><div style="flex:1;aspect-ratio:9/16;background:var(--pale);border-radius:6px"></div><div style="flex:1;aspect-ratio:9/16;background:var(--pale);border-radius:6px"></div></div>
     <div class="bar"></div>
@@ -183,7 +184,7 @@ details p{color:var(--sub)}
     </div>
    </div>
    <div class="ph" aria-hidden="true" style="justify-content:center;align-items:center;text-align:center">
-    <div class="ic" style="width:64px;height:64px;font-size:14px">오간정</div>
+    <img class="ic" src="img/icon.png" alt="" width="192" height="192" style="width:64px;height:64px;border-radius:16px">
     <b style="font-size:14px">휴대폰에 그대로 두기</b>
     <small>틈날 때 한 번씩 열어 보기</small>
    </div>
